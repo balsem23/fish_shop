@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/* Sea reflection sheen (used in Hero + cards) */
+@layer utilities {
+  .sea-sheen{
+    background:
+      radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.06) 35%, transparent 60%),
+      repeating-linear-gradient(to right, rgba(255,255,255,0.12), rgba(255,255,255,0.12) 1px, transparent 1px, transparent 10px);
+    animation: sheenMove 12s linear infinite;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.25) 40%, transparent);
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.25) 40%, transparent);
+  }
+  @keyframes sheenMove {
+    from { background-position: 0 0, 0 0; }
+    to   { background-position: 200% 0, 200% 0; }
+  }
+}
+@keyframes bubbleUp {
+  0% {
+    transform: translateY(0) scale(0.5);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-40px) scale(0.8);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-80px) scale(1);
+    opacity: 0;
+  }
+}
+
+.animate-bubble {
+  animation-name: bubbleUp;
+  animation-timing-function: ease-in;
+  animation-iteration-count: infinite;
+}
